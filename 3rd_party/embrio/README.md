@@ -44,12 +44,14 @@ embrio 用のノードも `/start_dielectrometer_manip` を受け取り、`diele
 
 1. ロボット PC: `roscore`、`roslaunch auto_dem fr3_dielec.launch`
 2. 操作 PC: `roslaunch auto_dem auto_dem_http_server.launch`（下記）
-3. 誘電率計 PC（WSL）: ShockLine、`roscore`、`rosrun aet_instrument DielectricCalculator_server.py`（管理者権限）
+3. 誘電率計 PC（WSL）: ShockLine（管理者権限）、`roslaunch aet_instrument dielectric_calculator_server.launch`（管理者権限の端末で）
 
-**2 は 3 より先に起動します。** 誘電率計 PC の `DielectricCalculator_server.py` は、起動時に roslibpy で
+3 の `roslaunch` を管理者権限で起動しないと、計測器は指令を受け取っても結果 CSV を書かず、エラーも出ません。
+
+**2 は 3 より先に起動します。** 誘電率計 PC の `dielectric_calculator_server.py` は、起動時に roslibpy で
 操作 PC の rosbridge（`192.168.0.44:9090`）へつなぎに行き、そこから `/dielectrometer_cmd` を受け取ります。
 rosbridge がまだ上がっていなければ接続に失敗して終了し、接続が切れたときも終了します。同じ理由で、
-**操作 PC 側を再起動したら誘電率計 PC の `DielectricCalculator_server.py` も起動し直してください。**
+**操作 PC 側を再起動したら誘電率計 PC の `dielectric_calculator_server.launch` も起動し直してください。**
 
 操作 PC では catkin workspace を source した端末（`auto_dem.launch` を起動していたのと同じ端末）から:
 

@@ -1,6 +1,6 @@
 # 測定結果の自動収集（誘電率計 PC 用）
 
-誘電率計 PC（Windows。ShockLine と `DielectricCalculator_server.py` を動かす PC）に書き出された結果 CSV を、
+誘電率計 PC（Windows。ShockLine と `dielectric_calculator_server.py` を動かす PC）に書き出された結果 CSV を、
 Manager PC の emabase（embrio 側のデータ置き場）へ自動で送る常駐スクリプトです。auto_dem を動かしている
 操作 PC とは別の PC に結果が溜まるため、その PC の **Windows 側**に入れて使います（WSL ではなく）。
 
