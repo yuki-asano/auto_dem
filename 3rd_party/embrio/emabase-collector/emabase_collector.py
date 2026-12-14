@@ -65,6 +65,14 @@ def load_config(path: str) -> Dict[str, Any]:
     config["api"] = config["api"].rstrip("/")
     for key in ("token_file", "state_dir"):
         config[key] = os.path.join(base, config[key])
+    since = config.get("modified_since")
+    if since is None:
+        config["modified_since"] = None
+    else:
+        try:
+            config["modified_since"] = datetime.datetime.fromisoformat(since).timestamp()
+        except (TypeError, ValueError):
+            raise ConfigError("modified_since %r is not an ISO 8601 date or date and time" % (since,))
     for watch in config["watches"]:
         for key in ("instrument", "mode", "folder"):
             if not watch.get(key):
@@ -242,6 +250,17 @@ class Collector:
                     if members and (not marker or marker in members):
                         yield root, watch, members
 
+    def _predates_cutoff(self, members: Dict[str, str]) -> bool:
+        """True if every member was last modified before modified_since."""
+        cutoff = self.config["modified_since"]
+        if cutoff is None:
+            return False
+        try:
+            return all(os.stat(path).st_mtime < cutoff for path in members.values())
+        except OSError:
+            # A member vanished mid-scan; _settled treats the unit as still being written.
+            return False
+
     def _settled(self, members: Dict[str, str], once: bool) -> Optional[Dict[str, List[int]]]:
         """Signatures of every member if none changed since the last pass and all are old enough."""
         current = {}
@@ -338,6 +357,8 @@ class Collector:
         items = self.state.data["items"]
         pending = failed = 0
         for key, watch, members in self.units():
+            if self._predates_cutoff(members):
+                continue
             sigs = self._settled(members, once)
             if sigs is None:
                 pending += 1
