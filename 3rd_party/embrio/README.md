@@ -46,7 +46,7 @@ embrio 用のノードも `/start_dielectrometer_manip` を受け取り、`diele
 3. 誘電率計 PC（WSL）: ShockLine、`roscore`、`rosrun aet_instrument DielectricCalculator_server.py`（管理者権限）
 
 **2 は 3 より先に起動します。** 誘電率計 PC の `DielectricCalculator_server.py` は、起動時に roslibpy で
-操作 PC の rosbridge（`192.168.0.44:9090`）へつなぎに行き、そこから `/dielectrometer_cmd` を受け取ります。
+操作 PC の rosbridge（`<操作 PC の IP>:9090`）へつなぎに行き、そこから `/dielectrometer_cmd` を受け取ります。
 rosbridge がまだ上がっていなければ接続に失敗して終了し、接続が切れたときも終了します。同じ理由で、
 **操作 PC 側を再起動したら誘電率計 PC の `DielectricCalculator_server.py` も起動し直してください。**
 
@@ -156,7 +156,7 @@ end-coords とは独立です。
 curl http://<操作 PC>:8302/health
 curl http://<操作 PC>:8302/fr3/pose
 curl -X POST http://<操作 PC>:8302/start -H 'Content-Type: application/json' \
-     -d '{"thickness": 0.355, "sample_name": "sample1", "file_path": "C:/Users/test/Desktop/asano/robot_exp.csv"}'
+     -d '{"thickness": 0.355, "sample_name": "sample1", "file_path": "C:/path/to/robot_exp.csv"}'
 curl http://<操作 PC>:8302/status
 ```
 
