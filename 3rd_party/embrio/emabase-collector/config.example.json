@@ -1,0 +1,15 @@
+{
+  "_comment": "Dielectrometer PC (Windows side, where ShockLine writes the result CSV). Set folder to the file_path folder passed to measure-*G.",
+  "api": "http://<manager-pc-ip>:5611",
+  "token_file": "token.txt",
+  "collector_id": "dem-pc",
+  "state_dir": "state",
+  "watches": [
+    {
+      "instrument": "dem",
+      "mode": "file",
+      "folder": "C:\\path\\to\\auto_dem",
+      "patterns": ["*.csv"]
+    }
+  ]
+}

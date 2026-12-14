@@ -15,6 +15,7 @@ auto_dem の計測シーケンス（ポリマー膜のピックアップ → 10 
 | `scripts/auto_dem_http_server.py` | 上記サービスを JSON/HTTP で包む rospy ノード。カメラの中継も同じポートで提供する |
 | `scripts/embrio_camera.py` | USB カメラの中継処理（上記サーバから import される） |
 | `launch/auto_dem_http_server.launch` | 上記 2 ノードと rosbridge を起動する launch ファイル（`auto_dem.launch` の代わりに使う） |
+| `emabase-collector/` | 誘電率計 PC（Windows）に溜まる結果 CSV を embrio 側へ送る常駐スクリプト。誘電率計 PC に入れる（手順は同フォルダの README） |
 
 依存は次のとおりです。
 
