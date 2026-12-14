@@ -49,6 +49,11 @@ Manager PC の emabase（embrio 側のデータ置き場）へ自動で送る常
 
 最後に `Scheduled task 'emabase-collector' is running.` と出れば完了です。
 
+**入れ終わったら**: `python-3.12.10-embed-amd64.zip` は消してかまいません（`python\` に展開済みで、入れ直すときも
+`python\` があれば使いません）。ほかは消さないでください。`token.txt` は送るたびに読み直すので、消すと止まります。
+`state\` は送った記録で、消すとフォルダの中身を最初から送り直します。トークンを消すのは、USB などで持ち込んだ
+キットの写しのほうです。
+
 ### ネットに出られない PC
 
 別の PC で <https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip> を落とし、
