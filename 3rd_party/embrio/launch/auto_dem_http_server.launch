@@ -8,7 +8,7 @@
   <arg name="port" default="8302" />
   <arg name="devices" default="dem,fr3,camera" />
 
-  <group ns="auto_dem">
+  <group ns="auto_dem_embrio">
     <include file="$(find rosbridge_server)/launch/rosbridge_websocket.launch" />
   </group>
 
